@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Eemil Hietava">
+    <title>CampusKamu – Keskustelu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Outfit:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <a href="index.html" class="back-btn" aria-label="Palaa aloitusnäkymään">← Takaisin</a>
+            <span class="brand-title">CampusKamu</span>
+            <nav aria-label="Päävalikko">
+                <a href="historia.html" class="menu-btn" aria-label="Avaa keskusteluhistoria">☰</a>
+            </nav>
+        </header>
+
+        <main class="chat-content">
+            <h1 class="visually-hidden">Keskustelu CampusKamun kanssa</h1>
+
+            <!-- Käyttäjän kysymys -->
+            <div class="message user-message">
+                <p id="user-question">Miten aloitan opinnäytetyön tekemisen?</p>
+            </div>
+
+            <!-- Botin vastauskokonaisuus -->
+            <div class="bot-wrapper">
+                <div class="bot-sender">
+                    <img src="logo.png" alt="" class="bot-avatar">
+                    <span>CampusKamu</span>
+                </div>
+
+                <article class="message bot-message" id="bot-answer" aria-label="CampusKamun vastaus">
+                    <p>Opinnäytetyöprosessi (15 op) aloitetaan ilmoittautumalla <strong>Wihi-järjestelmässä</strong>.
+                        Toimi näin:</p>
+                    <ol>
+                        <li><strong>Valitse aihe ja tyyppi:</strong> Pohdi työelämälähtöinen aihe ja tarkista
+                            tutkintokohtaiset ohjeet.</li>
+                        <li><strong>Ilmoittaudu Wihiin:</strong> Saat ilmoittautumisen jälkeen nimetyn ohjaajan.</li>
+                        <li><strong>Laadi suunnitelma ja sopimus:</strong> Tee opinnäytetyösuunnitelma ohjaajan
+                            hyväksyttäväksi ja tallenna mahdollinen sopimus.</li>
+                    </ol>
+                    <p class="bot-note"><em>Huom: AMK-opinnäytetyö uudistuu 1.1.2027 (nykyisen mallin mukaisen työn voi
+                            aloittaa 31.7.2027 asti).</em></p>
+
+                    <div class="source-footer">
+                        <span>Lähde: Haaga-Helia – Opinnäytetyö (11/2026)</span>
+                        <span class="official-badge">Virallinen ohje</span>
+                    </div>
+                </article>
+
+                <a href="https://www.haaga-helia.fi" target="_blank" rel="noopener" class="action-btn" id="bot-action">
+                    Siirry Wihi-palveluun ↗
+                </a>
+            </div>
+        </main>
+
+        <footer class="chat-input-bar">
+            <form action="keskustelu.html" method="get" class="input-form">
+                <label for="jatkokysymys" class="visually-hidden">Kirjoita jatkokysymys</label>
+                <input type="text" id="jatkokysymys" name="q" placeholder="Kirjoita jatkokysymys...">
+                <button type="submit" class="send-btn">Lähetä</button>
+            </form>
+        </footer>
+    </div>
+
+    <script>
+        const vastaukset = {
+            hyvaksiluku: {
+                kysymys: "Miten haen hyväksilukua aikaisemmista opinnoista?",
+                teksti: `
+          <p>Voit hakea hyväksilukua (AHOT) Pepissä aiemmin suoritetuista opinnoista tai työkokemuksesta:</p>
+          <ol>
+            <li><strong>Täytä hakemus Pepissä:</strong> Kirjaudu Peppiin ja avaa 'eAHOT / Hyväksilukuhakemus'.</li>
+            <li><strong>Valitse tyyppi:</strong> Valitse, haetko korvaavuutta tiettyyn opintojaksoon vai vapaasti valittaviin opintoihin.</li>
+            <li><strong>Liitä opintosuoritusote:</strong> Liitä mukaan virallinen opintosuoritusote sekä kurssikuvaus tai työtodistus osaamisesta.</li>
+            <li><strong>Lähetä hakemus:</strong> Lähetä hakemus käsittelyyn opinto-ohjaajallesi tai vastuuopettajalle Pepissä.</li>
+          </ol>
+          <div class="source-footer">
+            <span>Lähde: Haaga-Helia eAHOT-opas (päivitetty 11/2026)</span>
+            <span class="official-badge">Virallinen ohje</span>
+          </div>
+        `,
+                nappiTeksti: "Siirry hyväksilukuhakemukseen ↗",
+                nappiLinkki: "https://www.haaga-helia.fi/fi/opiskelijalle"
+            },
+            ilmoittautuminen: {
+                kysymys: "Miten ilmoittaudun tulevan lukukauden opintojaksoille?",
+                teksti: `
+          <p>Ilmoittautuminen opintojaksoille tehdään Pepin kautta ilmoittautumisaikana. Tee näin:</p>
+          <ol>
+            <li><strong>Tarkista HOPS:</strong> Tarkista henkilökohtainen opintosuunnitelmasi Pepissä ennen ilmoittautumista.</li>
+            <li><strong>Valitse toteutukset Pepissä:</strong> Etsi ja valitse tulevan lukukauden toteutukset Pepin opintotarjonnasta.</li>
+            <li><strong>Vahvista ilmoittautuminen:</strong> Klikkaa 'Ilmoittaudu' ja tarkista valintasi tilanne hyväksymispäivänä.</li>
+          </ol>
+          <div class="source-footer">
+            <span>Lähde: Haaga-Helia Ilmoittautumisohje (2026)</span>
+            <span class="official-badge">Virallinen ohje</span>
+          </div>
+        `,
+                nappiTeksti: "Siirry Peppi-ilmoittautumiseen ↗",
+                nappiLinkki: "https://www.haaga-helia.fi/fi/opiskelijalle"
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const aihe = params.get('aihe');
+        const omaKysymys = params.get('q');
+
+        if (aihe && vastaukset[aihe]) {
+            document.getElementById('user-question').textContent = vastaukset[aihe].kysymys;
+            document.getElementById('bot-answer').innerHTML = vastaukset[aihe].teksti;
+            const nappi = document.getElementById('bot-action');
+            nappi.textContent = vastaukset[aihe].nappiTeksti;
+            nappi.href = vastaukset[aihe].nappiLinkki;
+        } else if (omaKysymys && omaKysymys.trim() !== '') {
+            document.getElementById('user-question').textContent = omaKysymys;
+            document.getElementById('bot-answer').innerHTML = `
+        <p>Etsin ajantasaista ohjetta aiheeseen <strong>"${omaKysymys}"</strong> Haaga-Helian virallisista ohjeista.</p>
+        <div class="source-footer">
+          <span>Lähde: Haaga-Helia Opiskelijan ohjeet (12/2026)</span>
+          <span class="official-badge">Virallinen ohje</span>
+        </div>
+      `;
+            const nappi = document.getElementById('bot-action');
+            nappi.textContent = "Avaa opiskelijan ohjeet ↗";
+            nappi.href = "https://www.haaga-helia.fi/fi/opiskelijalle";
+        }
+    </script>
+</body>
+
+</html>

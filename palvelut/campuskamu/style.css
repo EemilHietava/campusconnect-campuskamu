@@ -1,0 +1,351 @@
+/* CampusKamu väripaletti */
+:root {
+    --campus-blue: #004F9F;
+    --user-bubble-tint: #EAF2FA;
+    --action-green: #15803D;
+    --app-canvas: #FFFFFF;
+    --bot-bubble-gray: #F3F4F6;
+    --ink-dark: #1F2937;
+    --meta-gray: #59606D;
+    --divider-line: #D1D5DB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-dark);
+    background-color: #E5E7EB;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--app-canvas);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Yläpalkki */
+.top-bar {
+    background-color: var(--campus-blue);
+    color: #FFFFFF;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.menu-btn,
+.back-btn {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.menu-btn:hover,
+.back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 10px 0;
+}
+
+/* Aloitusnäkymä */
+.home-content {
+    flex: 1;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.app-logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 18px;
+    margin: 0 auto 16px auto;
+    display: block;
+}
+
+.subtitle {
+    color: var(--meta-gray);
+    margin-bottom: 28px;
+}
+
+.quick-topics h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--meta-gray);
+    margin-bottom: 12px;
+}
+
+.quick-topics ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quick-topics li {
+    margin-bottom: 10px;
+}
+
+.topic-btn {
+    display: block;
+    background-color: var(--user-bubble-tint);
+    color: var(--campus-blue);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #CFE2F7;
+}
+
+.topic-btn:hover {
+    background-color: #DCEBFA;
+}
+
+/* Keskustelunäkymä */
+.chat-content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.user-message {
+    background-color: var(--user-bubble-tint);
+    color: var(--campus-blue);
+    font-weight: 500;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border-bottom-right-radius: 4px;
+    max-width: 85%;
+    align-self: flex-end;
+    border: 1px solid #D6E6F7;
+}
+
+.user-message p {
+    margin: 0;
+}
+
+.bot-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 94%;
+    align-self: flex-start;
+}
+
+.bot-sender {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--meta-gray);
+}
+
+.bot-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.bot-message {
+    background-color: var(--bot-bubble-gray);
+    padding: 16px 18px;
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    border: 1px solid #E5E7EB;
+}
+
+.bot-message p {
+    margin: 0 0 12px 0;
+}
+
+.bot-message ol {
+    margin: 0 0 14px 0;
+    padding-left: 20px;
+}
+
+.bot-message li {
+    margin-bottom: 10px;
+}
+
+.bot-note {
+    font-size: 13px;
+    color: var(--meta-gray);
+    margin-bottom: 14px;
+}
+
+.source-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #E2E5E9;
+    font-size: 12px;
+    color: var(--meta-gray);
+}
+
+.official-badge {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.action-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: var(--action-green);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 16px;
+    border-radius: 10px;
+}
+
+.action-btn:hover {
+    background-color: #126A32;
+}
+
+/* Keskusteluhistoria */
+.history-content {
+    flex: 1;
+    padding: 20px;
+}
+
+.new-chat-btn {
+    display: block;
+    text-align: center;
+    background-color: var(--campus-blue);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+.new-chat-btn:hover {
+    background-color: #003D7A;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+}
+
+.history-list li {
+    margin-bottom: 10px;
+}
+
+.history-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bot-bubble-gray);
+    color: var(--ink-dark);
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 10px;
+}
+
+.history-card span {
+    font-size: 12px;
+    color: var(--meta-gray);
+}
+
+.history-card:hover {
+    background-color: #E5E7EB;
+}
+
+.history-footer {
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--meta-gray);
+    border-top: 1px solid var(--divider-line);
+}
+
+/* Alareunan tekstikenttä */
+.chat-input-bar {
+    padding: 12px 16px;
+    border-top: 1px solid var(--divider-line);
+    background-color: var(--app-canvas);
+}
+
+.input-form {
+    display: flex;
+    gap: 8px;
+}
+
+.input-form input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--divider-line);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+}
+
+.send-btn {
+    background-color: var(--campus-blue);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.send-btn:hover {
+    background-color: #003D7A;
+}
+
+@media (max-width: 500px) {
+    .app-container {
+        box-shadow: none;
+    }
+}

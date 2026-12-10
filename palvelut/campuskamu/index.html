@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Eemil Hietava">
+    <title>CampusKamu – Etusivu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Outfit:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <a href="index.html" class="brand-title">CampusKamu</a>
+            <nav aria-label="Päävalikko">
+                <a href="historia.html" class="menu-btn" aria-label="Avaa keskusteluhistoria">☰ Valikko</a>
+            </nav>
+        </header>
+
+        <main class="home-content">
+            <img src="logo.png" alt="CampusKamu-tekoälyavustajan logo" class="app-logo">
+            <h1>Hei! Miten voin auttaa opinnoissasi tänään?</h1>
+            <p class="subtitle">Valitse aihe alta tai kirjoita oma kysymyksesi.</p>
+
+            <section aria-label="Pikavalinnat" class="quick-topics">
+                <h2>Suosituimmat aiheet</h2>
+                <ul>
+                    <li><a href="keskustelu.html?aihe=opinnaytetyo" class="topic-btn">Opinnäytetyön aloitus</a></li>
+                    <li><a href="keskustelu.html?aihe=hyvaksiluku" class="topic-btn">Aiempien opintojen hyväksiluku</a>
+                    </li>
+                    <li><a href="keskustelu.html?aihe=ilmoittautuminen" class="topic-btn">Kurssi-ilmoittautuminen</a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="chat-input-bar">
+            <form action="keskustelu.html" method="get" class="input-form">
+                <label for="kysymys-etusivu" class="visually-hidden">Kirjoita kysymyksesi</label>
+                <input type="text" id="kysymys-etusivu" name="q" placeholder="Kirjoita kysymyksesi...">
+                <button type="submit" class="send-btn">Lähetä</button>
+            </form>
+        </footer>
+    </div>
+</body>
+
+</html>
